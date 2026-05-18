@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="overlay">
+  <div class="container fade-in">
+
+    <!-- TITLE BOX -->
+    <div class="title-box">
+      <h1>Fake News Detection System</h1>
+      <p class="subtitle">AI-powered verification using Hybrid Deep Learning</p>
+    </div>
+
+    <!-- INPUT BOX -->
+    <div class="input-box">
+      <form method="POST">
+        <textarea name="news" placeholder="Paste news here..." required></textarea>
+        <button type="submit">Check News</button>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="result-card fade-in">
+      <h2 class="{{ 'real' if result.final == 'REAL NEWS' else 'fake' }}">
+        {{ result.final }}
+      </h2>
+
+      <p><b>CNN Accuracy:</b> {{ result.cnn_percent }}%</p>
+      <div class="bar">
+        <div class="bar-fill cnn" style="--target-width: {{ result.cnn_percent }}%;"></div>
+      </div>
+
+      <p><b>FastText Confidence:</b> {{ result.fasttext_percent }}%</p>
+      <div class="bar">
+        <div class="bar-fill fasttext" style="--target-width: {{ result.fasttext_percent }}%;"></div>
+      </div>
+
+      <a class="explain-btn" href="/explain" target="_blank">
+        🔍 View LIME Explanation
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+</body>
+</html>

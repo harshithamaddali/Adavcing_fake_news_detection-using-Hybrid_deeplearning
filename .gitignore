@@ -1,0 +1,10 @@
+cnn_env/
+dataset/
+*.csv
+*.txt
+*.npy
+*.model
+*.h5
+*.pkl
+__pycache__/
+*.pyc
